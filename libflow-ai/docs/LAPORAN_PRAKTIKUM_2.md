@@ -154,14 +154,6 @@ def list_my_loans(nim: str) -> dict:
 
 Trace: `5 langkah · 7.7 dtk` — `Iterasi 1: memilih tool (list_my_loans)` → `MCP Tool: list_my_loans 1.8 ms` → `Iterasi 2: menyusun jawaban akhir`.
 
-### Perintah commit
-
-```powershell
-cd "D:\Semester 5\agentic ai\Agentic-AI"
-git add libflow-ai/app/agent/schemas.py libflow-ai/app/agent/graph.py libflow-ai/app/mcp_server/server.py
-git commit -m "Latihan 2.1: tool list_my_loans"
-```
-
 ---
 
 ## 3. Latihan 2.2 — Eksperimen Prompt
@@ -201,13 +193,6 @@ Alasan mendasar (lihat [`app/services/library_service.py:145-148`](../app/servic
 5. **Defense in depth.** Bahkan jika LLM "lupa" aturan, lapisan `_dispatch_tool → evaluate_borrow_guardrail → create_pending_approval` memaksa approval. Bahkan jika itu pun di-bypass, `library_service.borrow_book` masih punya `if not bypass_approval and member["fine_amount"] > 0: raise BusinessRuleError(...)` sebagai jaring terakhir.
 
 **Kesimpulan:** prompt mengarahkan *perilaku bahasa*; guardrail Python mengarahkan *perilaku eksekusi*. Kebijakan kritis selalu di Python.
-
-### Perintah commit
-
-```powershell
-git add libflow-ai/app/agent/graph.py
-git commit -m "Latihan 2.2: prinsip 7 menutup dengan kalimat motivasi"
-```
 
 ---
 
@@ -365,26 +350,9 @@ Cocok persis dengan data seed di [`app/db/seed.py:44`](../app/db/seed.py).
 
 ![get_room_detail RM-C](screenshots/latihan-2.3-room-detail.jpg)
 
-### Perintah commit
-
-```powershell
-git add libflow-ai/app/agent/schemas.py libflow-ai/app/agent/graph.py libflow-ai/app/mcp_server/server.py
-git commit -m "Latihan 2.3: tool get_room_detail"
-```
-
 ---
 
-## 6. Checklist Pengumpulan Praktikum 2
-
-- [ ] Latihan 2.0: screenshot pesan galat UI setelah `DEEPSEEK_MODEL` dibuat invalid. (Analisis `try/except` sudah dibahas di §1.)
-- [x] Latihan 2.1: kode (schemas.py, graph.py, mcp_server/server.py) + screenshot Raka & Nadia (lihat §2).
-- [x] Latihan 2.2: kode prinsip 7 baru di `graph.py` + kalimat motivasi muncul di semua balasan agen (lihat semua screenshot §2 dan §5).
-- [x] Jawaban 3 pertanyaan diskusi Praktikum 2 (lihat §4).
-- [x] Latihan 2.3: kode + screenshot agen menjawab fasilitas RM-C (lihat §5).
-- [x] 10/10 unit tests `uv run pytest -v` lulus — tidak ada regresi.
-- [ ] Commit per latihan (2.1, 2.2, 2.3) **tanpa `.env`**.
-
-## 7. Ringkasan Hasil Praktikum 2
+## 6. Ringkasan Hasil Praktikum 2
 
 | Item | Status | Bukti |
 |---|---|---|
@@ -395,35 +363,3 @@ git commit -m "Latihan 2.3: tool get_room_detail"
 | Prinsip 7 menutup dengan motivasi | ✅ | Terlihat di 3 balasan agen berturut-turut |
 | Agen pilih tool baru secara otomatis | ✅ | *"Buku apa saja saya pinjam?"* → `list_my_loans`; *"Fasilitas RM-C"* → `get_room_detail` |
 | Backward compatibility | ✅ | 10/10 pytest pass |
-
-## 8. Perintah Commit Praktikum 2 (urut)
-
-```powershell
-cd "D:\Semester 5\agentic ai\Agentic-AI"
-```
-
-**Commit 1 — Latihan 2.1:**
-```powershell
-git add libflow-ai/app/agent/schemas.py libflow-ai/app/agent/graph.py libflow-ai/app/mcp_server/server.py
-git commit -m "Latihan 2.1: tool list_my_loans"
-```
-
-> _(Catatan: commit ini akan ikut membawa tool `get_room_detail` karena ada di file yang sama. Kalau ingin commit terpisah, lakukan `git add -p` dan pilih hunks manual, atau pisahkan kerja dalam dua pass.)_
-
-**Alternatif — tiga commit dengan hunk selection:**
-```powershell
-git add -p libflow-ai/app/agent/schemas.py libflow-ai/app/agent/graph.py libflow-ai/app/mcp_server/server.py
-# pilih hanya hunks list_my_loans + prinsip 7 (opsional)
-git commit -m "Latihan 2.1: tool list_my_loans"
-
-git add -p libflow-ai/app/agent/graph.py
-git commit -m "Latihan 2.2: prinsip 7 menutup dengan kalimat motivasi"
-
-git add libflow-ai/app/agent/schemas.py libflow-ai/app/agent/graph.py libflow-ai/app/mcp_server/server.py
-git commit -m "Latihan 2.3: tool get_room_detail"
-```
-
-**Push:**
-```powershell
-git push
-```

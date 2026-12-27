@@ -119,13 +119,6 @@ Pesan error sekarang **dinamis mengikuti konfigurasi** — tidak akan menyesatka
 
 > *"Sebuah aturan bisnis yang punya nomor hanya boleh ditulis satu kali di seluruh codebase. Semua tempat yang membutuhkannya membaca dari sumber yang sama."*
 
-### Perintah commit
-
-```powershell
-git add libflow-ai/app/services/library_service.py
-git commit -m "Latihan 3.2: fix hardcode duration, baca max_room_duration_hours dari settings"
-```
-
 ---
 
 ## 3. Latihan 3.3 — Guardrail Baru: Batas Hari Pemesanan
@@ -256,13 +249,6 @@ tests/test_library_service.py::test_thread_memory_persists_in_order PASSED [100%
 
 **12/12 lulus** — 10 tes lama tetap hijau, 2 tes baru hijau. Zero regresi.
 
-### Perintah commit
-
-```powershell
-git add libflow-ai/app/config.py libflow-ai/app/agent/guardrails.py libflow-ai/app/agent/graph.py libflow-ai/tests/test_latihan.py
-git commit -m "Latihan 3.3: guardrail max_booking_days_ahead + unit test"
-```
-
 ---
 
 ## 4. Latihan 3.4 — Gangguan API & Idempotensi
@@ -385,26 +371,3 @@ Dari tab Kontrol pasca-sesi:
 | [`app/agent/guardrails.py`](../app/agent/guardrails.py) | Import `date` • Signature `evaluate_booking_guardrail(..., booking_date=None)` + validasi delta hari | 3.3 |
 | [`app/agent/graph.py`](../app/agent/graph.py) | Hubungkan `args.booking_date` ke guardrail | 3.3 |
 | [`tests/test_latihan.py`](../tests/test_latihan.py) | 2 unit test baru | 3.3 |
-
-## 6. Checklist Pengumpulan Praktikum 3
-
-- [x] Latihan 3.1: dokumentasi alur HITL + `AP-D158B6` approved + analisis `bypass_approval=True`.
-- [ ] Latihan 3.2: perbaikan kode diterapkan; prosedur uji manual (ubah `.env` + policy → verifikasi → kembalikan) perlu dijalankan sendiri.
-- [x] Latihan 3.3: setting + guardrail + unit test (2 test baru) + `12/12 pytest` hijau.
-- [x] Latihan 3.4: fault injection (`Retry search_books percobaan 1`) + bukti idempotency `LN-674E8F` dengan `idempotent_replay=True` + analisis metrik Observability.
-- [ ] Commit per latihan (3.2, 3.3) **tanpa `.env`**.
-
-## 7. Perintah Commit Praktikum 3
-
-```powershell
-cd "D:\Semester 5\agentic ai\Agentic-AI"
-
-git add libflow-ai/app/services/library_service.py
-git commit -m "Latihan 3.2: fix hardcode duration di book_room, baca dari settings"
-
-git add libflow-ai/app/config.py libflow-ai/app/agent/guardrails.py libflow-ai/app/agent/graph.py libflow-ai/tests/test_latihan.py
-git commit -m "Latihan 3.3: guardrail max_booking_days_ahead + 2 unit test"
-
-git add libflow-ai/docs/LAPORAN_PRAKTIKUM_3.md libflow-ai/docs/screenshots/latihan-3.1-*.jpg libflow-ai/docs/screenshots/latihan-3.4-*.jpg
-git commit -m "docs(praktikum-3): laporan HITL, guardrail baru, fault & idempotency"
-```

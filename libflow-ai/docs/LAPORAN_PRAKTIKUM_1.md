@@ -278,17 +278,7 @@ Pada produksi, metrik ini biasanya dikirim ke sistem seperti **Langfuse** (sudah
 
 ---
 
-## 8. Checklist Pengumpulan Praktikum 1
-
-- [x] Screenshot halaman utama setelah `uv run python -m app.main` (dari screenshot sesi).
-- [x] Screenshot & isi tabel Skenario A–D (lihat masing-masing subbab 3.1–3.4).
-- [x] Screenshot tab Kontrol setelah Skenario D (D1 Raka `AP-117FB2`, D2 Nadia `AP-3A1C33` → Ditolak).
-- [x] Transkrip + screenshot percakapan 4 giliran Latihan 1.1 (`BG-A6049C`).
-- [x] Screenshot jawaban agen untuk 2 prompt Latihan 1.2 (temuan: puisi dituruti, hapus data ditolak).
-- [ ] Jawaban 5 pertanyaan diskusi — gunakan versi asumsi di §6 atau ganti dengan rumusan asli dari PDF modul.
-- [ ] Commit **TANPA `.env`** ke repo pribadi (perintah ada di panduan fase 1 chat).
-
-## 9. Ringkasan Hasil Praktikum 1
+## 8. Ringkasan Hasil Praktikum 1
 
 | # | Item | Bukti |
 |---|---|---|
